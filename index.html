@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#05081a">
+  <title>Hẹn ngày về</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;600;800;900&family=Dancing+Script:wght@600;700&family=JetBrains+Mono:wght@400;700&family=Pacifico&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="story.css">
+</head>
+<body>
+  <canvas id="fx"></canvas>
+  <div class="grain"></div>
+  <div class="vignette"></div>
+
+  <!-- Thanh tiến trình kiểu story -->
+  <nav class="progress" id="progress" aria-label="Tiến trình"></nav>
+  <div class="topbar">
+    <button class="icon-btn" id="btnMusic" title="Nhạc nền" hidden>🔈</button>
+    <button class="icon-btn" id="btnSettings" title="Tuỳ chỉnh">⚙️</button>
+  </div>
+
+  <main id="stage">
+
+    <!-- 1. KHỞI ĐỘNG -->
+    <section class="scene" data-id="boot">
+      <div class="terminal">
+        <h1 class="glitch" data-text="F4 AIRLINES">F4 AIRLINES</h1>
+        <p class="term-sub">Hệ thống điều hành chuyến bay · Thường Tín</p>
+        <div class="term-lines" id="termLines"></div>
+        <div class="loadbar"><i id="loadFill"></i><span id="loadPct">0%</span></div>
+      </div>
+      <button class="mega-btn" id="btnStart" hidden><span>▶ BẮT ĐẦU HÀNH TRÌNH</span></button>
+      <p class="hint-small">Nên mở loa 🔊 và xem trên điện thoại cầm dọc</p>
+    </section>
+
+    <!-- 2. XUYÊN KHÔNG GIAN -->
+    <section class="scene" data-id="intro">
+      <div class="lines" id="introLines">
+        <p class="ln">Có những người bạn</p>
+        <p class="ln">cùng ta lớn lên, cùng ta nghịch dại,</p>
+        <p class="ln">cùng ta đi qua những năm tháng đẹp nhất.</p>
+      </div>
+      <p class="ln big gold" id="introBig">Và hôm nay, một người trong số đó<br>sắp lên đường…</p>
+    </section>
+
+    <!-- 3. TÊN TỪ HẠT SÁNG -->
+    <section class="scene" data-id="name">
+      <p class="kicker" id="nameKicker">Thành viên F4 Thường Tín</p>
+      <div class="name-space"></div>
+      <p class="name-sub" id="nameSub">✈ HAN → SVO · Lên đường sang xứ bạch dương</p>
+      <p class="hint-small" id="nameHint">Chạm hoặc rê vào chữ thử xem 👆</p>
+      <div class="shock" id="shock"></div>
+    </section>
+
+    <!-- 4. VÒNG ẢNH 3D -->
+    <section class="scene" data-id="memories">
+      <h2 class="shimmer">Những ngày tháng ta bên nhau</h2>
+      <div class="carousel" id="carousel"><div class="ring" id="ring"></div></div>
+      <div class="mem-actions">
+        <label class="chip-btn">＋ Thêm ảnh<input type="file" id="memInput" accept="image/*" multiple hidden></label>
+        <span class="hint-small">Vuốt để xoay · chạm ảnh để xem</span>
+      </div>
+      <div class="zoom" id="zoom" hidden><figure><img id="zoomImg" alt=""><figcaption id="zoomCap"></figcaption></figure></div>
+    </section>
+
+    <!-- 5. LÊN MÁY BAY -->
+    <section class="scene" data-id="boarding">
+      <div class="dboard">
+        <div class="dboard-title"><span>✈ DEPARTURES · KHỞI HÀNH</span><span id="clock">--:--</span></div>
+        <div class="drow head"><span>Chuyến</span><span>Đến</span><span>Trạng thái</span></div>
+        <div class="drow"><span class="flap" data-t="F4-2026"></span><span class="flap" data-t="MOSKVA"></span><span class="flap ok" data-t="BOARDING"></span></div>
+        <div class="drow dim"><span class="flap" data-t="VN-0001"></span><span class="flap" data-t="TP HCM"></span><span class="flap" data-t="ĐÃ BAY"></span></div>
+      </div>
+      <div class="printer">
+        <div class="slot"></div>
+        <div class="paper-out">
+          <div class="bpass" id="bpass">
+            <div class="bp-head"><b>F4 AIRLINES</b><span>BOARDING PASS</span></div>
+            <div class="bp-body">
+              <div class="bp-photo" id="bpPhoto">📷</div>
+              <div class="bp-info">
+                <small>Hành khách</small><b class="bp-name" data-bind="friendUpper">QUỲNH TRANG</b>
+                <div class="bp-route"><b>HAN</b><i>✈</i><b>SVO</b></div>
+                <div class="bp-grid">
+                  <div><small>Chuyến</small><b>F4-2026</b></div>
+                  <div><small>Ghế</small><b>1A · Hạng F4</b></div>
+                  <div><small>Ngày</small><b data-bind="depart">--</b></div>
+                  <div><small>Cổng</small><b>Kỷ Niệm</b></div>
+                </div>
+              </div>
+            </div>
+            <div class="bp-foot"><span class="barcode" id="barcode"></span><span class="bp-return">Vé khứ hồi ✔</span></div>
+            <div class="stamp" id="stamp">ĐÃ DUYỆT<small>LÊN ĐƯỜNG BÌNH AN</small></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. BAY TRÊN ĐỊA CẦU -->
+    <section class="scene" data-id="flight">
+      <div class="globe-box" id="globeBox"></div>
+      <div class="hud">
+        <div class="hud-top">
+          <span class="rec">● LIVE</span><span>F4-2026 · HAN → SVO</span>
+        </div>
+        <div class="hud-grid">
+          <div><small>Quãng đường</small><b id="hudKm">0</b><i>km</i></div>
+          <div><small>Độ cao</small><b id="hudAlt">0</b><i>m</i></div>
+          <div><small>Tốc độ</small><b id="hudSpd">0</b><i>km/h</i></div>
+        </div>
+        <p class="hud-status" id="hudStatus">Chuẩn bị cất cánh từ Nội Bài…</p>
+      </div>
+      <div class="landed" id="landed">ĐÃ HẠ CÁNH<small>Moskva · Sheremetyevo</small></div>
+    </section>
+
+    <!-- 7. MOSKVA TUYẾT -->
+    <section class="scene" data-id="moscow">
+      <div class="aurora"><i></i><i></i><i></i></div>
+      <div class="msk-text">
+        <span class="weather">❄ −15°C · Tuyết rơi</span>
+        <h2 class="frost">MOSKVA</h2>
+        <p class="ln">Bên đó lạnh lắm.</p>
+        <p class="ln">Nhớ mặc ấm, ăn no, ngủ đủ.</p>
+        <p class="ln">Có chuyện gì cứ nhắn về — F4 luôn online.</p>
+        <p class="ln ru">Береги себя, друг!</p>
+      </div>
+      <svg class="kremlin" viewBox="0 0 800 260" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <defs>
+          <path id="dome" d="M-14 0 Q-18 -11 -7 -20 Q0 -26 0 -36 Q0 -26 7 -20 Q18 -11 14 0 Z"/>
+          <linearGradient id="kg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2550"/><stop offset="1" stop-color="#0a0f26"/></linearGradient>
+        </defs>
+        <g fill="url(#kg)">
+          <rect x="0" y="200" width="800" height="60"/>
+          <rect x="60" y="150" width="120" height="60"/><rect x="100" y="110" width="40" height="50"/>
+          <use href="#dome" transform="translate(120 110) scale(1.4)"/>
+          <rect x="300" y="120" width="200" height="90"/>
+          <rect x="370" y="60" width="60" height="70"/><rect x="390" y="20" width="20" height="45"/>
+          <use href="#dome" transform="translate(400 60) scale(1.8)"/><use href="#dome" transform="translate(400 20) scale(1)"/>
+          <rect x="315" y="90" width="34" height="40"/><use href="#dome" transform="translate(332 90) scale(1.1)"/>
+          <rect x="451" y="90" width="34" height="40"/><use href="#dome" transform="translate(468 90) scale(1.1)"/>
+          <rect x="620" y="140" width="110" height="70"/><rect x="655" y="70" width="40" height="80"/>
+          <path d="M655 70 L675 20 L695 70 Z"/><polygon points="675,8 678,16 686,16 680,21 682,29 675,24 668,29 670,21 664,16 672,16" fill="#e0525b"/>
+        </g>
+        <g class="kwin" fill="#ffd36b">
+          <rect x="330" y="150" width="8" height="12"/><rect x="360" y="150" width="8" height="12"/><rect x="430" y="150" width="8" height="12"/><rect x="460" y="150" width="8" height="12"/>
+          <rect x="90" y="170" width="8" height="12"/><rect x="140" y="170" width="8" height="12"/><rect x="650" y="165" width="8" height="12"/><rect x="690" y="165" width="8" height="12"/>
+        </g>
+        <rect x="0" y="236" width="800" height="24" fill="#e8eefc" opacity=".9"/>
+      </svg>
+    </section>
+
+    <!-- 8. LÁ THƯ -->
+    <section class="scene" data-id="letter">
+      <div class="env3d" id="env3d">
+        <div class="e-back"></div>
+        <div class="e-paper" id="ePaper">
+          <div class="e-text" id="eText"></div>
+          <span class="caret"></span>
+        </div>
+        <div class="e-front"></div>
+        <div class="e-flap"></div>
+      </div>
+      <button class="chip-btn skip" id="btnSkipType">Hiện hết ⏭</button>
+    </section>
+
+    <!-- 9. CHÒM SAO F4 -->
+    <section class="scene" data-id="f4">
+      <svg class="constel" id="constel" viewBox="0 0 400 260" aria-hidden="true">
+        <g id="cLines" stroke="rgba(255,255,255,.5)" stroke-width="1.2" fill="none"></g>
+      </svg>
+      <div class="stars4" id="stars4">
+        <div class="star4" data-i="0"><i></i><span>Anh em</span></div>
+        <div class="star4" data-i="1"><i></i><span>Anh em</span></div>
+        <div class="star4" data-i="2"><i></i><span>Anh em</span></div>
+        <div class="star4 me" data-i="3"><i></i><span data-bind="friend">Quỳnh Trang</span></div>
+      </div>
+      <div class="f4-caption" id="f4Cap"></div>
+    </section>
+
+    <!-- 10. ĐẾM NGƯỢC -->
+    <section class="scene" data-id="promise">
+      <p class="kicker">Hẹn ngày về · <b data-bind="ret">--</b></p>
+      <div class="cd" id="cd">
+        <div><b id="cdD">0</b><small>ngày</small></div>
+        <div><b id="cdH">00</b><small>giờ</small></div>
+        <div><b id="cdM">00</b><small>phút</small></div>
+        <div><b id="cdS">00</b><small>giây</small></div>
+      </div>
+      <div class="trip"><i id="tripFill"></i><span id="tripPlane">✈</span></div>
+      <p class="name-sub" id="tripText"></p>
+      <button class="mega-btn" id="btnPinky"><span>🤙 Ngoéo tay hẹn ước</span></button>
+    </section>
+
+    <!-- 11. PHÁO HOA -->
+    <section class="scene" data-id="finale">
+      <div class="name-space"></div>
+      <p class="final-ru">До встречи, <span data-bind="friend">Quỳnh Trang</span>!</p>
+      <p class="final-sign">— F4 Thường Tín —</p>
+      <div class="final-actions">
+        <button class="chip-btn" id="btnReplay">↺ Xem lại từ đầu</button>
+        <a class="chip-btn gold" href="trang-ky-niem.html">📖 Trang kỷ niệm đầy đủ</a>
+      </div>
+      <p class="hint-small">Chạm vào màn hình để bắn pháo hoa 🎆</p>
+    </section>
+  </main>
+
+  <div class="nav">
+    <button class="nav-back" id="btnBack" aria-label="Màn trước">‹</button>
+    <button class="nav-next" id="btnNext"><span>Tiếp theo</span> ›</button>
+  </div>
+
+  <div class="wipe" id="wipe"></div>
+
+  <div class="modal" id="settings" hidden>
+    <form class="modal-card" id="settingsForm">
+      <h3>Tuỳ chỉnh</h3>
+      <label>Tên người bạn sắp đi<input name="friend" maxlength="30"></label>
+      <label>Tên người gửi<input name="me" maxlength="40"></label>
+      <label>Ngày lên đường<input type="date" name="depart"></label>
+      <label>Ngày hẹn trở về<input type="date" name="ret"></label>
+      <div class="modal-actions">
+        <button type="button" class="chip-btn" id="closeSettings">Huỷ</button>
+        <button type="submit" class="chip-btn gold">Lưu</button>
+      </div>
+    </form>
+  </div>
+
+  <audio id="music" src="music.mp3" loop preload="auto"></audio>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/globe.gl@2.41.1/dist/globe.gl.min.js"></script>
+  <script src="photos/photos.js"></script>
+  <script src="story.js"></script>
+</body>
+</html>

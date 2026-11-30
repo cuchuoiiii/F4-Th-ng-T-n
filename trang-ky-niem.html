@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lên đường bình an</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;600;800&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="snow"></canvas>
+  <canvas id="fireworks"></canvas>
+
+  <!-- ===== Màn mở thư ===== -->
+  <div id="intro" class="intro">
+    <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Mở thư">
+      <div class="env-back"></div>
+      <div class="env-letter">
+        <span class="script">Gửi <b data-bind="friend">bạn</b></span>
+        <small>Счастливого пути!</small>
+      </div>
+      <div class="env-front"></div>
+      <div class="env-flap"></div>
+      <div class="env-seal">★</div>
+    </div>
+    <p class="intro-hint">F4 Thường Tín có một lá thư gửi <b data-bind="friend">bạn</b> — chạm để mở ✉️</p>
+  </div>
+
+  <button class="fab" id="openSettings" title="Tuỳ chỉnh">⚙️</button>
+
+  <!-- ===== HERO: địa cầu 3D + bảng điện sân bay ===== -->
+  <header class="hero2" id="top">
+    <div class="globe" id="globe"></div>
+    <div class="hero-shade"></div>
+    <div class="hero2-text">
+      <p class="eyebrow"><span class="live-dot"></span> F4 Thường Tín tiễn bạn · Hà Nội → Moskva</p>
+      <p class="hero-hello">Tạm biệt</p>
+      <h1 class="flapword" id="flapName" aria-label="Tên bạn"></h1>
+      <p class="tagline">Lên đường bình an — <em>hẹn ngày trở về</em></p>
+      <p class="ru">Счастливого пути · До встречи, друг!</p>
+
+      <div class="board" aria-label="Bảng thông tin chuyến bay">
+        <div class="board-head"><span>Chuyến</span><span>Điểm đến</span><span>Ngày</span><span>Trạng thái</span></div>
+        <div class="board-row">
+          <span class="flapline" data-flap="F4-2026"></span>
+          <span class="flapline" data-flap="MOSKVA"></span>
+          <span class="flapline" id="boardDate" data-flap="--/--"></span>
+          <span class="flapline status" data-flap="LÊN MÁY BAY"></span>
+        </div>
+      </div>
+
+      <div class="hero-actions">
+        <a class="btn primary" href="#sky">Bay cùng bạn ✈️</a>
+        <a class="btn ghost" href="#pass">Xem vé máy bay 🎫</a>
+      </div>
+    </div>
+    <a href="#sky" class="scroll-hint" aria-label="Cuộn xuống"><span>Cuộn để cất cánh</span>⌄</a>
+  </header>
+
+  <!-- ===== BAY XUYÊN MÂY (cuộn để điều khiển) ===== -->
+  <section class="sky" id="sky">
+    <div class="sky-stage" id="skyStage">
+      <div class="sky-bg" id="skyBg"></div>
+      <div class="sky-sun" id="skySun"></div>
+      <div class="cloud-layer back" id="cloudsBack"></div>
+      <div class="mem-layer" id="memLayer"></div>
+      <div class="cloud-layer mid" id="cloudsMid"></div>
+      <div class="bigplane" id="bigPlane">
+        <svg viewBox="0 0 620 200" aria-hidden="true">
+          <defs>
+            <linearGradient id="bpBody" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#e9eef8"/><stop offset="1" stop-color="#b9c4dc"/>
+            </linearGradient>
+          </defs>
+          <path d="M300 112 L215 158 L248 160 L372 116 Z" fill="#aeb9d3"/>
+          <path d="M66 80 L26 12 L66 12 L140 78 Z" fill="#e0525b"/>
+          <polygon points="58,30 62,42 75,42 64,49 68,61 58,53 48,61 52,49 41,42 54,42" fill="#f5c96a"/>
+          <path d="M30 98 Q34 80 72 78 L500 76 Q562 78 596 102 Q562 124 500 124 L112 124 Q60 122 30 98 Z" fill="url(#bpBody)"/>
+          <path d="M44 100 L8 116 L44 118 L100 106 Z" fill="#c9d2e6"/>
+          <path d="M70 108 L560 108" stroke="#e0525b" stroke-width="5"/>
+          <path d="M70 115 L540 115" stroke="#f5c96a" stroke-width="3"/>
+          <g fill="#2a3f86" id="bpWindows"></g>
+          <path d="M552 88 L578 94 L570 98 L550 96 Z" fill="#1d2c63"/>
+          <path d="M282 108 L190 178 L228 180 L366 112 Z" fill="#dfe6f5" stroke="#9aa6c4"/>
+          <rect x="222" y="134" width="74" height="26" rx="13" fill="#c9d2e6" stroke="#8a94b0"/>
+          <ellipse cx="296" cy="147" rx="5" ry="12" fill="#5a6480"/>
+          <text x="376" y="99" text-anchor="middle" class="bp-name" id="bpName">F4·2026</text>
+        </svg>
+        <div class="contrail"></div>
+      </div>
+      <div class="cloud-layer front" id="cloudsFront"></div>
+
+      <div class="sky-captions">
+        <div class="sky-cap" data-i="0"><b class="num" data-to="6700">0</b><span>km từ Thường Tín tới Moskva</span></div>
+        <div class="sky-cap" data-i="1"><b class="num" data-to="10">0</b><span>giờ bay, một múi giờ lệch 4 tiếng</span></div>
+        <div class="sky-cap" data-i="2"><b>∞</b><span>kỷ niệm mang theo trong ba lô</span></div>
+        <div class="sky-cap" data-i="3"><b class="script">Hẹn ngày về!</b><span>F4 Thường Tín vẫn ở đây chờ <span data-bind="friend">bạn</span></span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== VÉ MÁY BAY ===== -->
+  <section class="section pass-section" id="pass">
+    <h2 class="section-title"><span class="script">Tấm vé</span> khứ hồi</h2>
+    <p class="section-sub">Chạm vào cuống vé để xé và xem chiều về ✂️</p>
+    <div class="ticket" id="ticket">
+      <div class="t-main">
+        <div class="t-top">
+          <span class="t-brand">✈ F4 AIRLINES · THƯỜNG TÍN</span>
+          <span class="t-kind">THẺ LÊN MÁY BAY · BOARDING PASS</span>
+        </div>
+        <div class="t-body">
+          <div class="t-photo" id="tPhoto"><span>📷</span></div>
+          <div class="t-info">
+            <div class="t-field wide"><small>Hành khách / Passenger</small><b id="tName">—</b></div>
+            <div class="t-route">
+              <div><b>HAN</b><small>Hà Nội</small></div>
+              <div class="t-arrow"><span>✈</span></div>
+              <div><b>SVO</b><small>Moskva</small></div>
+            </div>
+            <div class="t-grid">
+              <div class="t-field"><small>Chuyến bay</small><b>F4-2026</b></div>
+              <div class="t-field"><small>Ngày đi</small><b data-bind="departDate">—</b></div>
+              <div class="t-field"><small>Cổng</small><b>Kỷ Niệm</b></div>
+              <div class="t-field"><small>Ghế</small><b>1A · Hạng F4</b></div>
+            </div>
+          </div>
+        </div>
+        <div class="t-barcode" id="tBarcode"></div>
+      </div>
+      <div class="t-perf"></div>
+      <div class="t-stub" id="tStub" role="button" tabindex="0" aria-label="Xé cuống vé">
+        <small>CHIỀU VỀ</small>
+        <b>SVO → HAN</b>
+        <span class="t-tear">✂ Xé ở đây</span>
+      </div>
+      <div class="t-return" id="tReturn">
+        <small>VÉ CHIỀU VỀ ĐÃ ĐẶT ✔</small>
+        <b data-bind="returnDate">—</b>
+        <span>Hạng ghế: Ôm nhau ở sân bay</span>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <!-- ===== GALLERY ===== -->
+    <section id="gallery" class="section">
+      <h2 class="section-title"><span class="script">Những ngày tháng</span> ta bên nhau</h2>
+      <p class="section-sub">Tải ảnh lên là ảnh được lưu ngay trong trình duyệt này. Bấm vào chú thích dưới ảnh để sửa.</p>
+
+      <label class="dropzone" id="dropzone">
+        <input type="file" id="fileInput" accept="image/*" multiple hidden>
+        <span class="dz-icon">🖼️</span>
+        <span class="dz-desk"><b>Bấm để chọn ảnh</b> hoặc kéo thả nhiều ảnh vào đây</span><span class="dz-touch"><b>Chạm để chọn ảnh</b> từ thư viện điện thoại (chọn được nhiều ảnh)</span>
+      </label>
+
+      <div class="polaroids" id="polaroids"></div>
+      <p class="empty-note" id="emptyNote">Chưa có ảnh nào. Tải vài tấm thật “dìm hàng” lên đi 😄</p>
+    </section>
+
+    <!-- ===== JOURNEY ===== -->
+    <section id="journey" class="section">
+      <h2 class="section-title"><span class="script">Hành trình</span> sang xứ bạch dương</h2>
+      <p class="section-sub">Hà Nội → Moskva · khoảng <b>6.700 km</b> · gần <b>10 tiếng</b> bay</p>
+
+      <div class="map-wrap" id="mapWrap">
+        <svg id="map" viewBox="0 0 1000 520" preserveAspectRatio="xMidYMid meet" aria-label="Bản đồ hành trình bay">
+          <defs>
+            <radialGradient id="moonGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#fff6d8" stop-opacity=".9"/>
+              <stop offset="100%" stop-color="#fff6d8" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="dome1" x1="0" x2="1">
+              <stop offset="0" stop-color="#e0525b"/><stop offset=".5" stop-color="#f6f1e7"/><stop offset="1" stop-color="#2f8f6b"/>
+            </linearGradient>
+            <linearGradient id="dome2" x1="0" x2="1">
+              <stop offset="0" stop-color="#3a7bd5"/><stop offset=".5" stop-color="#f5c96a"/><stop offset="1" stop-color="#3a7bd5"/>
+            </linearGradient>
+            <linearGradient id="dome3" x1="0" x2="1">
+              <stop offset="0" stop-color="#f5c96a"/><stop offset="1" stop-color="#d8902f"/>
+            </linearGradient>
+            <path id="onion" d="M-12 0 Q-15 -9 -6 -17 Q0 -22 0 -30 Q0 -22 6 -17 Q15 -9 12 0 Z"/>
+          </defs>
+
+          <!-- lưới kinh vĩ tuyến -->
+          <g class="grid">
+            <path d="M0 110 Q500 60 1000 110"/><path d="M0 220 Q500 175 1000 220"/>
+            <path d="M0 330 Q500 290 1000 330"/><path d="M0 440 Q500 405 1000 440"/>
+            <path d="M150 0 Q120 260 150 520"/><path d="M350 0 Q330 260 350 520"/>
+            <path d="M550 0 Q540 260 550 520"/><path d="M750 0 Q760 260 750 520"/>
+          </g>
+
+          <g id="moon">
+            <circle cx="880" cy="80" r="70" fill="url(#moonGlow)"/>
+            <circle cx="880" cy="80" r="26" fill="#fff6d8"/>
+            <circle cx="890" cy="74" r="22" fill="#152452"/>
+          </g>
+
+          <g id="stars"></g>
+
+          <!-- dãy núi -->
+          <g id="mountainsG"><path class="mountains" d="M300 520 L380 420 L430 460 L500 380 L560 450 L610 410 L700 520 Z"/>
+          <path class="mountains far" d="M420 520 L470 450 L520 480 L590 430 L650 520 Z"/></g>
+
+          <!-- Moskva -->
+          <g class="city" id="cityMSK" transform="translate(150 215)">
+            <ellipse cx="0" cy="18" rx="110" ry="16" class="snowcap"/>
+            <g class="kremlin">
+              <rect x="-60" y="-20" width="120" height="38" fill="#b8434a"/>
+              <rect x="-16" y="-62" width="32" height="44" fill="#d9a45a"/>
+              <rect x="-50" y="-44" width="20" height="26" fill="#c9574f"/>
+              <rect x="30" y="-44" width="20" height="26" fill="#c9574f"/>
+              <rect x="-6" y="-90" width="12" height="30" fill="#e8d6b0"/>
+              <use href="#onion" transform="translate(0 -62) scale(1.25)" fill="url(#dome1)"/>
+              <use href="#onion" transform="translate(-40 -44) scale(.9)" fill="url(#dome2)"/>
+              <use href="#onion" transform="translate(40 -44) scale(.9)" fill="url(#dome3)"/>
+              <use href="#onion" transform="translate(0 -90) scale(.7)" fill="url(#dome3)"/>
+              <use href="#onion" transform="translate(-62 -20) scale(.7)" fill="url(#dome1)"/>
+              <use href="#onion" transform="translate(62 -20) scale(.7)" fill="url(#dome2)"/>
+            </g>
+            <circle class="pin" cx="0" cy="34" r="7"/>
+            <circle class="pin-pulse" cx="0" cy="34" r="7"/>
+            <text class="city-label" x="0" y="66">Moskva 🇷🇺</text>
+          </g>
+
+          <!-- Hà Nội -->
+          <g class="city" id="cityHAN" transform="translate(840 400)">
+            <g class="pagoda">
+              <ellipse cx="0" cy="30" rx="56" ry="9" fill="#2f6f8f" opacity=".7"/>
+              <rect x="-4" y="-2" width="8" height="32" fill="#8a5a3c"/>
+              <rect x="-24" y="-30" width="48" height="28" fill="#c9574f"/>
+              <path d="M-36 -28 Q0 -44 36 -28 L28 -36 Q0 -56 -28 -36 Z" fill="#6d3d2a"/>
+              <path d="M-36 -28 L-42 -36 M36 -28 L42 -36" stroke="#6d3d2a" stroke-width="3"/>
+              <rect x="-8" y="-24" width="16" height="22" fill="#f5c96a"/>
+            </g>
+            <circle class="pin" cx="0" cy="48" r="7"/>
+            <circle class="pin-pulse" cx="0" cy="48" r="7"/>
+            <text class="city-label" x="0" y="80">Hà Nội 🇻🇳</text>
+          </g>
+
+          <!-- Đường bay -->
+          <path id="route" class="route" d="M840 448 C 760 200, 560 80, 150 249"/>
+          <path id="routeDone" class="route-done" d="M840 448 C 760 200, 560 80, 150 249"/>
+
+          <!-- Băng rôn kéo sau máy bay -->
+          <line id="rope" class="rope" x1="0" y1="0" x2="0" y2="0"/>
+          <g id="banner" class="banner">
+            <rect x="-95" y="-15" width="190" height="30" rx="4"/>
+            <text x="0" y="5" id="bannerText">Hẹn ngày về!</text>
+          </g>
+
+          <!-- Máy bay -->
+          <g id="plane">
+            <g class="plane-body">
+              <ellipse cx="-4" cy="0" rx="40" ry="34" class="plane-shadow"/>
+              <path class="wing" d="M8 -5 L-8 -38 L-18 -38 L-8 -5 Z"/>
+              <path class="wing" d="M8 5 L-8 38 L-18 38 L-8 5 Z"/>
+              <ellipse class="engine" cx="-2" cy="-20" rx="6" ry="3"/>
+              <ellipse class="engine" cx="-2" cy="20" rx="6" ry="3"/>
+              <path class="tail" d="M-24 -4 L-33 -16 L-38 -16 L-33 -3 Z"/>
+              <path class="tail" d="M-24 4 L-33 16 L-38 16 L-33 3 Z"/>
+              <path class="fuselage" d="M34 0 C34 -5 27 -6.5 20 -6.5 L-26 -5 L-35 -2 L-35 2 L-26 5 L20 6.5 C27 6.5 34 5 34 0 Z"/>
+              <path class="cockpit" d="M30 -2.5 Q33 0 30 2.5 L26 2 L26 -2 Z"/>
+              <path class="stripe" d="M-26 0 L24 0"/>
+            </g>
+          </g>
+        </svg>
+
+        <div class="trail-layer" id="trailLayer"></div>
+
+        <div class="flight-hud">
+          <div><small>Quãng đường</small><b id="kmNow">0</b> km</div>
+          <div><small>Trạng thái</small><b id="flightStatus">Đang chờ ở Nội Bài</b></div>
+        </div>
+      </div>
+
+      <div class="flight-controls">
+        <button class="btn primary" id="btnGo">✈️ Cất cánh sang Nga</button>
+        <button class="btn ghost" id="btnBack" disabled>🏠 Hẹn ngày trở về</button>
+      </div>
+      <p class="flight-msg" id="flightMsg"></p>
+    </section>
+
+    <!-- ===== LETTER ===== -->
+    <section id="letter" class="section">
+      <h2 class="section-title"><span class="script">Lá thư</span> gửi bạn</h2>
+      <div class="paper">
+        <div class="stamp"><span>🇻🇳</span><small>→ 🇷🇺</small></div>
+        <div class="letter-body" id="letterBody" spellcheck="false"></div>
+        <div class="letter-tools">
+          <button class="btn small ghost" id="editLetter">✏️ Sửa thư</button>
+          <button class="btn small ghost" id="resetLetter" hidden>↺ Về mẫu ban đầu</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== COUNTDOWN ===== -->
+    <section id="countdown" class="section">
+      <h2 class="section-title"><span class="script">Đếm ngược</span> ngày về</h2>
+      <p class="section-sub" id="countSub">Ngày hẹn trở về: <b data-bind="returnDate">—</b></p>
+      <div class="count-grid">
+        <div class="count-box"><b id="cdDays">0</b><small>ngày</small></div>
+        <div class="count-box"><b id="cdHours">00</b><small>giờ</small></div>
+        <div class="count-box"><b id="cdMins">00</b><small>phút</small></div>
+        <div class="count-box"><b id="cdSecs">00</b><small>giây</small></div>
+      </div>
+      <div class="progress"><div class="progress-bar" id="awayBar"></div><span class="progress-plane" id="awayPlane">✈️</span></div>
+      <p class="section-sub" id="awayText"></p>
+    </section>
+
+    <!-- ===== WISHES ===== -->
+    <section id="wishes" class="section">
+      <h2 class="section-title"><span class="script">Lời nhắn</span> của F4 &amp; mọi người</h2>
+      <form class="wish-form" id="wishForm">
+        <input id="wishName" maxlength="40" placeholder="Tên bạn" required>
+        <input id="wishText" maxlength="200" placeholder="Viết một lời chúc..." required>
+        <button class="btn primary" type="submit">Dán lên tường 📌</button>
+      </form>
+      <div class="wall" id="wall"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p class="script big">Dù ở đâu, F4 vẫn đủ bốn.</p>
+    <p>Hẹn ngày về, <b data-bind="friend">bạn</b>! · До встречи, друг!</p>
+    <button class="btn primary" id="btnFireworks">🎆 Bắn pháo hoa tiễn bạn</button>
+    <p class="sign">— <span data-bind="me">F4 Thường Tín</span> —</p>
+  </footer>
+
+  <!-- ===== Lightbox ===== -->
+  <div class="lightbox" id="lightbox" hidden>
+    <button class="lb-close" id="lbClose" aria-label="Đóng">✕</button>
+    <button class="lb-nav prev" id="lbPrev" aria-label="Ảnh trước">‹</button>
+    <figure><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure>
+    <button class="lb-nav next" id="lbNext" aria-label="Ảnh sau">›</button>
+  </div>
+
+  <!-- ===== Settings ===== -->
+  <div class="modal" id="settings" hidden>
+    <form class="modal-card" id="settingsForm">
+      <h3>Tuỳ chỉnh trang</h3>
+      <label>Tên người bạn sắp đi<input name="friend" maxlength="40"></label>
+      <label>Tên của bạn (người gửi)<input name="me" maxlength="40"></label>
+      <label>Ngày lên đường<input type="date" name="depart"></label>
+      <label>Ngày hẹn trở về<input type="date" name="ret"></label>
+      <div class="modal-actions">
+        <button type="button" class="btn ghost small" id="closeSettings">Huỷ</button>
+        <button type="submit" class="btn primary small">Lưu</button>
+      </div>
+      <p class="hint">Mẹo: có thể truyền qua link, ví dụ <code>trang-ky-niem.html?ten=Quỳnh Trang&amp;tu=F4 Thường Tín</code></p>
+    </form>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/globe.gl@2.41.1/dist/globe.gl.min.js"></script>
+  <script src="photos/photos.js"></script>
+  <script src="landing.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
