@@ -5,6 +5,17 @@
   let ac = null, master, sfxBus, musicBus, reverb, noiseBuf;
   let enabled = true;
   let lastClick = 0;
+  const MOBILE = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent)
+    || (navigator.maxTouchPoints > 1 && matchMedia('(hover: none)').matches);
+
+  function poke() {
+    if (ac?.state === 'suspended') ac.resume().catch(() => {});
+  }
+  function whenRunning(fn) {
+    if (!ac) return;
+    if (ac.state === 'running') { fn(); return; }
+    ac.resume().then(fn).catch(() => {});
+  }
 
   function makeImpulse(sec = 2.6, decay = 2.2) {
     const len = ac.sampleRate * sec; const buf = ac.createBuffer(2, len, ac.sampleRate);
@@ -27,7 +38,7 @@
     // iOS/Safari: ngữ cảnh mới thường ở trạng thái suspended — phải resume trong cử chỉ người dùng
     if (ac.state === 'suspended') ac.resume().catch(() => {});
   }
-  const ok = () => ac && enabled;
+  const ok = () => { poke(); return ac && enabled; };
   const t = () => ac.currentTime;
   function noise(loop = false) { const s = ac.createBufferSource(); s.buffer = noiseBuf; s.loop = loop; return s; }
   function env(g, a, peak, hold, rel) {
@@ -44,7 +55,7 @@
       s.connect(f); f.connect(g); g.connect(sfxBus); s.start(); s.stop(t() + dur + 0.1);
     },
     click(vol = 0.12) {
-      if (!ok()) return; const now = performance.now(); if (now - lastClick < 28) return; lastClick = now;
+      poke(); if (!ok()) return; const now = performance.now(); if (now - lastClick < 28) return; lastClick = now;
       const s = noise(); const f = ac.createBiquadFilter(); f.type = 'highpass'; f.frequency.value = 1800 + Math.random() * 1500;
       const g = ac.createGain(); env(g, 0.001, vol, 0, 0.03);
       s.connect(f); f.connect(g); g.connect(sfxBus); s.start(); s.stop(t() + 0.05);
@@ -80,7 +91,8 @@
     },
     chord(root = 440) { [1, 1.26, 1.5, 2].forEach((m, i) => setTimeout(() => sfx.chime(root * m, 0.14), i * 90)); },
     beep(freq = 880, vol = 0.25) {
-      if (!ok()) return; const o = ac.createOscillator(); o.type = 'square'; o.frequency.value = freq;
+      poke(); if (!ok()) return; const o = ac.createOscillator(); o.type = 'square'; o.frequency.value = freq;
+      if (MOBILE) vol *= 1.35;
       const f = ac.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 2400;
       const g = ac.createGain(); env(g, 0.005, vol, 0.12, 0.25); o.connect(f); f.connect(g); g.connect(sfxBus); o.start(); o.stop(t() + 0.5);
     },
@@ -129,7 +141,8 @@
       const o = ac.createOscillator(); o.type = 'sawtooth'; o.frequency.value = freq; o.detune.value = det;
       const f = ac.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 700; f.Q.value = 0.5;
       const g = ac.createGain(); g.gain.setValueAtTime(0.0001, when);
-      g.gain.exponentialRampToValueAtTime(0.035, when + 1.2); g.gain.setValueAtTime(0.035, when + dur - 1);
+      const pad = 0.035 * (MOBILE ? 1.65 : 1);
+      g.gain.exponentialRampToValueAtTime(pad, when + 1.2); g.gain.setValueAtTime(pad, when + dur - 1);
       g.gain.exponentialRampToValueAtTime(0.0001, when + dur + 0.6);
       o.connect(f); f.connect(g); g.connect(musicBus); o.start(when); o.stop(when + dur + 0.8);
     });
@@ -152,17 +165,28 @@
   }
   function music(on) {
     if (!ac) return;
-    if (on && !musicTimer) {
-      nextTime = t() + 0.1; step = 0; schedule(); musicTimer = setInterval(schedule, 200);
-      musicBus.gain.cancelScheduledValues(t()); musicBus.gain.setValueAtTime(0.0001, t()); musicBus.gain.exponentialRampToValueAtTime(1, t() + 4);
-    } else if (!on && musicTimer) {
+    const startMusic = () => {
+      nextTime = t() + 0.08; step = 0; schedule(); musicTimer = setInterval(schedule, 200);
+      const peak = MOBILE ? 1.25 : 1;
+      const fade = MOBILE ? 1.2 : 4;
+      musicBus.gain.cancelScheduledValues(t()); musicBus.gain.setValueAtTime(0.0001, t());
+      musicBus.gain.exponentialRampToValueAtTime(peak, t() + fade);
+    };
+    if (on && !musicTimer) whenRunning(startMusic);
+    else if (!on && musicTimer) {
       clearInterval(musicTimer); musicTimer = null;
       musicBus.gain.cancelScheduledValues(t()); musicBus.gain.setValueAtTime(Math.max(musicBus.gain.value, 0.0001), t()); musicBus.gain.exponentialRampToValueAtTime(0.0001, t() + 1.5);
     }
   }
 
+  /** Mở phiên âm thanh (gọi trong cử chỉ chạm / click) — iOS cần tiếng ngắn để “kích” loa */
+  function unlock() {
+    init(); poke();
+    whenRunning(() => sfx.beep(523, MOBILE ? 0.12 : 0.06));
+  }
+
   window.AU = {
-    init, music, ...sfx,
+    init, music, unlock, ...sfx,
     setIntensity(v) { intensity = v; },
     get enabled() { return enabled; },
     toggle() {

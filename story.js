@@ -2001,15 +2001,30 @@
 
   /* ================= Âm thanh: nhạc tự tạo, hoặc music.mp3 nếu có ================= */
   const music = $('#music'); const btnMusic = $('#btnMusic');
+  const touchMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent)
+    || (navigator.maxTouchPoints > 1 && matchMedia('(hover: none)').matches);
   let hasMp3 = false;
   if (music) {
-    music.addEventListener('canplaythrough', () => { hasMp3 = true; }, { once: true });
+    const markMp3 = () => { hasMp3 = true; };
+    music.addEventListener('canplaythrough', markMp3, { once: true });
+    music.addEventListener('loadeddata', markMp3, { once: true });
     music.addEventListener('error', () => { hasMp3 = false; }, { once: true });
   }
   function playBgMusic() {
-    AU.init();
-    if (!music || !hasMp3 || music.readyState < 2) { AU.music(true); return; }
-    music.play().catch(() => AU.music(true));
+    AU.unlock();
+    AU.music(true);
+    if (!music) return;
+    try { music.muted = false; music.setAttribute('playsinline', ''); music.load(); } catch { /* bỏ qua */ }
+    const playMp3 = () => {
+      if (!hasMp3 && music.readyState < 2) return;
+      music.volume = touchMobile ? 0.55 : 1;
+      music.play().catch(() => {});
+    };
+    if (touchMobile) {
+      // iOS/Safari: MP3 hay im khi gạt im lặng — nhạc synth (AU.music) là chính
+      playMp3();
+    } else if (hasMp3 || music.readyState >= 2) playMp3();
+    else music.addEventListener('canplay', playMp3, { once: true });
   }
   // mở thẳng một màn bằng ?man=N: lần chạm đầu tiên sẽ bật âm thanh
   let audioArmed = false;
