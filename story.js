@@ -831,35 +831,13 @@
       S[id]?.enter?.(token);
     };
     if (!prev || !hasGsap) { swap(); busy = false; return; }
-    if (GLW.use()) {
-      const hero = !!WIPE_HERO[id];
-      const o = lastTap && performance.now() - lastTap.t < 1500 ? [lastTap.x / W, 1 - lastTap.y / H] : [0.5, 0];
-      lastTap = null;
-      const look = { rim: WIPE_RIM[id] || WIPE_RIM.def, c0: WIPE_C0, c1: WIPE_C1[id] || WIPE_C1.def, e: hero ? 0.05 : 0.035 };
-      const myTok = token; let done = false;
-      const recover = () => { if (done) return; done = true; GLW.abort(); try { if (cur !== i) swap(); } catch { /* vẫn mở khoá luồng */ } busy = false; };
-      const watchdog = setTimeout(() => { if (busy && myTok === token) recover(); }, 3000);
-      AU.whoosh(hero ? 1 : 0.8, 0.3);
-      GLW.run(0, 1, { dur: hero ? 0.6 : 0.45, ease: 'power3.in', origin: o, seed: rand(0, 10), ...look })
-        .then(() => {
-          if (done) return undefined;
-          swap();
-          if (hero) AU.chime(1320, 0.04, 1);
-          gsap.fromTo(next, { scale: 1.04, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.8, ease: 'expo.out', clearProps: 'transform,opacity' });
-          return GLW.run(1, 0, { dur: hero ? 0.75 : 0.55, ease: 'power2.out', origin: [0.5, 1], seed: rand(0, 10), ...look });
-        })
-        .then(() => { clearTimeout(watchdog); if (!done) { done = true; busy = false; } })
-        .catch(() => { clearTimeout(watchdog); recover(); });
-      return;
-    }
-    // dự phòng: vòng tròn clip-path (không còn filter blur toàn màn — đỡ nặng cho điện thoại)
-    const wipe = $('#wipe');
-    AU.whoosh(1, 0.3);
+    lastTap = null;
+    const dur = reduce ? 0.01 : 0.22;
     gsap.timeline({ onComplete: () => { busy = false; } })
-      .fromTo(wipe, { clipPath: 'circle(0% at 50% 100%)' }, { clipPath: 'circle(150% at 50% 100%)', duration: 0.55, ease: 'power3.in' })
-      .add(swap)
-      .fromTo(next, { scale: 1.08, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.9, ease: 'expo.out', clearProps: 'transform,opacity' }, '+=0.02')
-      .to(wipe, { clipPath: 'circle(0% at 50% 0%)', duration: 0.6, ease: 'power3.out' }, '<');
+      .to(prev, { opacity: 0, duration: dur * 0.45, ease: 'power1.in' }, 0)
+      .add(swap, dur * 0.35)
+      .fromTo(next, { opacity: 0 }, { opacity: 1, duration: dur, ease: 'power1.out', clearProps: 'opacity' }, dur * 0.35)
+      .set(prev, { clearProps: 'opacity' });
   }
   const goNext = () => go(cur + 1);
   const goBack = () => go(cur - 1);
@@ -2069,7 +2047,6 @@
   loadPhotos().then(() => {
     fillBoardingPhoto(); go(startAt);
     // khởi động trước lúc rảnh (khi màn khởi động đang gõ chữ): shader chuyển màn, sprite đèn trời, sprite ảnh trái tim
-    idle(() => GLW.warm(), 1200);
     (document.fonts?.ready || Promise.resolve()).then(() => idle(lanternSprites, 3000));
     idle(() => { if (photos.length) buildHeartSprites(); }, 4000);
     Promise.race([THUMBS, sleep(4000)]).then(() => setTimeout(() => { Q.armed = true; }, 1000));
