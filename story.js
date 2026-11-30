@@ -45,6 +45,12 @@
     document.title = `Hẹn ngày về, ${cfg.friend}!`;
   }
 
+  const TOUCH_MOBILE = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent)
+    || (navigator.maxTouchPoints > 1 && matchMedia('(hover: none)').matches);
+  let audioArmed = false;
+  let starting = false;
+  let mp3Started = false;
+
   /* ================= Ảnh (dùng chung với trang kỷ niệm) ================= */
   const db = (() => {
     let p;
@@ -890,12 +896,13 @@
       if (hasGsap) gsap.from(btn, { scale: 0.3, opacity: 0, duration: 0.9, ease: 'elastic.out(1, .5)' });
     },
   };
-  let starting = false;
   const primeAudio = () => { if (!audioArmed) { audioArmed = true; startStoryAudio(); } };
-  $('#btnStart').addEventListener('touchstart', primeAudio, { passive: true });
-  $('#btnStart').addEventListener('click', async () => {
+  const btnStartEl = $('#btnStart');
+  btnStartEl.addEventListener('touchstart', primeAudio, { passive: true });
+  btnStartEl.addEventListener('click', async () => {
     if (starting) return; starting = true;
     primeAudio();
+    if (TOUCH_MOBILE) AU.beep(880, 0.22);
     const btn = $('#btnStart'); const box = $('#count321');
     if (hasGsap && !reduce) {
       gsap.to(['.terminal', btn, '.scene[data-id="boot"] .hint-small'], { opacity: 0, scale: 0.9, duration: 0.4 });
@@ -2005,8 +2012,6 @@
 
   /* ================= Âm thanh: nhạc tự tạo, hoặc music.mp3 nếu có ================= */
   const music = $('#music'); const btnMusic = $('#btnMusic');
-  const touchMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent)
-    || (navigator.maxTouchPoints > 1 && matchMedia('(hover: none)').matches);
   let hasMp3 = false;
   if (music) {
     const markMp3 = () => { hasMp3 = true; };
@@ -2015,13 +2020,14 @@
     music.addEventListener('error', () => { hasMp3 = false; }, { once: true });
   }
   const MP3_SCENES = new Set(['flight', 'moscow', 'letter', 'f4', 'promise', 'finale']);
-  let mp3Started = false;
   function mp3SceneOk() { return MP3_SCENES.has(sceneEls[cur]?.dataset.id); }
   function armAudio() { AU.unlock(); }
   /** Bíp + nhạc synth từ đầu hành trình (chưa phát music.mp3) */
   function startStoryAudio() {
     armAudio();
+    AU.init();
     AU.music(true);
+    if (TOUCH_MOBILE) AU.setIntensity(0.65);
     try { music?.load(); } catch { /* bỏ qua */ }
   }
   function playMp3Track() {
@@ -2030,7 +2036,7 @@
     try { music.muted = false; music.setAttribute('playsinline', ''); if (music.readyState < 1) music.load(); } catch { /* bỏ qua */ }
     const start = () => {
       if (!hasMp3 && music.readyState < 2) return;
-      music.volume = touchMobile ? 1 : 1;
+      music.volume = 1;
       music.play()
         .then(() => { mp3Started = true; AU.underMp3(true); })
         .catch(() => {
@@ -2046,8 +2052,12 @@
     startStoryAudio();
     if (mp3SceneOk()) playMp3Track();
   }
+  addEventListener('touchstart', (e) => {
+    if (audioArmed || starting || e.target.closest('#btnMusic, #btnStart, .modal')) return;
+    audioArmed = true;
+    startStoryAudio();
+  }, { passive: true, capture: true });
   // mở thẳng một màn bằng ?man=N: lần chạm đầu tiên sẽ bật âm thanh
-  let audioArmed = false;
   addEventListener('pointerdown', (e) => {
     if (audioArmed || starting || e.target.closest('#btnMusic, #btnStart')) return;
     audioArmed = true;

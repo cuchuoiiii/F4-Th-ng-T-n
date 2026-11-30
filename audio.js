@@ -26,7 +26,7 @@
     if (ac) { if (ac.state === 'suspended') ac.resume(); return; }
     const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
     ac = new AC();
-    master = ac.createGain(); master.gain.value = enabled ? 0.9 : 0;
+    master = ac.createGain(); master.gain.value = enabled ? (MOBILE ? 1 : 0.9) : 0;
     const comp = ac.createDynamicsCompressor(); comp.threshold.value = -14; comp.ratio.value = 4;
     master.connect(comp); comp.connect(ac.destination);
     reverb = ac.createConvolver(); reverb.buffer = makeImpulse();
