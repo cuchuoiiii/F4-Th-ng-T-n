@@ -24,6 +24,8 @@
     musicBus = ac.createGain(); musicBus.gain.value = 0; musicBus.connect(master); musicBus.connect(reverb);
     noiseBuf = ac.createBuffer(1, ac.sampleRate * 2, ac.sampleRate);
     const d = noiseBuf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    // iOS/Safari: ngữ cảnh mới thường ở trạng thái suspended — phải resume trong cử chỉ người dùng
+    if (ac.state === 'suspended') ac.resume().catch(() => {});
   }
   const ok = () => ac && enabled;
   const t = () => ac.currentTime;

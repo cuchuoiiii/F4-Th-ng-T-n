@@ -915,9 +915,8 @@
   let starting = false;
   $('#btnStart').addEventListener('click', async () => {
     if (starting) return; starting = true;
-    AU.init(); audioArmed = true;
-    const m = $('#music');
-    if (m && m.readyState > 2) m.play().catch(() => AU.music(true)); else AU.music(true);
+    audioArmed = true;
+    playBgMusic();
     const btn = $('#btnStart'); const box = $('#count321');
     if (hasGsap && !reduce) {
       gsap.to(['.terminal', btn, '.scene[data-id="boot"] .hint-small'], { opacity: 0, scale: 0.9, duration: 0.4 });
@@ -2027,18 +2026,27 @@
   /* ================= Âm thanh: nhạc tự tạo, hoặc music.mp3 nếu có ================= */
   const music = $('#music'); const btnMusic = $('#btnMusic');
   let hasMp3 = false;
-  music.addEventListener('canplay', () => { hasMp3 = true; }, { once: true });
+  if (music) {
+    music.addEventListener('canplaythrough', () => { hasMp3 = true; }, { once: true });
+    music.addEventListener('error', () => { hasMp3 = false; }, { once: true });
+  }
+  function playBgMusic() {
+    AU.init();
+    if (!music || !hasMp3 || music.readyState < 2) { AU.music(true); return; }
+    music.play().catch(() => AU.music(true));
+  }
   // mở thẳng một màn bằng ?man=N: lần chạm đầu tiên sẽ bật âm thanh
   let audioArmed = false;
   addEventListener('pointerdown', (e) => {
     if (audioArmed || starting || e.target.closest('#btnMusic, #btnStart')) return;
-    audioArmed = true; AU.init();
-    if (hasMp3) music.play().catch(() => {}); else AU.music(true);
+    audioArmed = true;
+    playBgMusic();
   });
   btnMusic.addEventListener('click', (e) => {
     e.stopPropagation(); AU.init();
     const on = AU.toggle();
-    if (hasMp3) { if (on) music.play().catch(() => {}); else music.pause(); }
+    if (on) playBgMusic();
+    else { music?.pause(); AU.music(false); }
     btnMusic.textContent = on ? '🔊' : '🔇';
   });
 
