@@ -891,10 +891,11 @@
     },
   };
   let starting = false;
+  const primeAudio = () => { if (!audioArmed) { audioArmed = true; startStoryAudio(); } };
+  $('#btnStart').addEventListener('touchstart', primeAudio, { passive: true });
   $('#btnStart').addEventListener('click', async () => {
     if (starting) return; starting = true;
-    audioArmed = true;
-    startStoryAudio();
+    primeAudio();
     const btn = $('#btnStart'); const box = $('#count321');
     if (hasGsap && !reduce) {
       gsap.to(['.terminal', btn, '.scene[data-id="boot"] .hint-small'], { opacity: 0, scale: 0.9, duration: 0.4 });
@@ -1286,6 +1287,8 @@
   }
   S.flight = {
     enter(tk) {
+      if (!audioArmed) { audioArmed = true; startStoryAudio(); }
+      else armAudio();
       playMp3Track();
       FX.stars.speed = 0.15;
       if (!globe) globe = makeGlobe();
@@ -2019,14 +2022,22 @@
   function startStoryAudio() {
     armAudio();
     AU.music(true);
+    try { music?.load(); } catch { /* bỏ qua */ }
   }
   function playMp3Track() {
     if (mp3Started || !music || !AU.enabled) return;
+    armAudio();
     try { music.muted = false; music.setAttribute('playsinline', ''); if (music.readyState < 1) music.load(); } catch { /* bỏ qua */ }
     const start = () => {
       if (!hasMp3 && music.readyState < 2) return;
-      music.volume = touchMobile ? 0.85 : 1;
-      music.play().then(() => { mp3Started = true; AU.music(false); }).catch(() => {});
+      music.volume = touchMobile ? 1 : 1;
+      music.play()
+        .then(() => { mp3Started = true; AU.underMp3(true); })
+        .catch(() => {
+          mp3Started = false;
+          AU.music(true);
+          AU.setIntensity(0.65);
+        });
     };
     if (hasMp3 || music.readyState >= 2) start();
     else music.addEventListener('canplay', start, { once: true });
@@ -2046,7 +2057,7 @@
     e.stopPropagation(); AU.init();
     const on = AU.toggle();
     if (on) playBgMusic();
-    else { music?.pause(); mp3Started = false; AU.music(false); }
+    else { music?.pause(); mp3Started = false; AU.underMp3(false); AU.music(false); }
     btnMusic.textContent = on ? '🔊' : '🔇';
   });
 

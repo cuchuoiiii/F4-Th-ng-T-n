@@ -178,6 +178,27 @@
       musicBus.gain.cancelScheduledValues(t()); musicBus.gain.setValueAtTime(Math.max(musicBus.gain.value, 0.0001), t()); musicBus.gain.exponentialRampToValueAtTime(0.0001, t() + 1.5);
     }
   }
+  /** Hạ nhẹ nhạc synth khi MP3 chạy (điện thoại: không tắt hẳn — MP3 có thể im khi gạt im lặng) */
+  function underMp3(on) {
+    if (!ac) return;
+    if (on) {
+      setIntensity(MOBILE ? 0.42 : 0.5);
+      if (!MOBILE && musicTimer) music(false);
+      else if (MOBILE && !musicTimer) music(true);
+      else if (MOBILE && musicTimer) {
+        const peak = 0.38;
+        musicBus.gain.cancelScheduledValues(t());
+        musicBus.gain.exponentialRampToValueAtTime(peak, t() + 1.2);
+      }
+    } else {
+      setIntensity(0.6);
+      if (musicTimer) {
+        const peak = MOBILE ? 1.25 : 1;
+        musicBus.gain.cancelScheduledValues(t());
+        musicBus.gain.exponentialRampToValueAtTime(peak, t() + 0.8);
+      } else music(true);
+    }
+  }
 
   /** Mở phiên âm thanh (gọi trong cử chỉ chạm / click) — iOS cần tiếng ngắn để “kích” loa */
   function unlock() {
@@ -186,7 +207,7 @@
   }
 
   window.AU = {
-    init, music, unlock, ...sfx,
+    init, music, unlock, underMp3, ...sfx,
     setIntensity(v) { intensity = v; },
     get enabled() { return enabled; },
     toggle() {
