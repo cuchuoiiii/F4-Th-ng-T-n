@@ -431,9 +431,9 @@
     'Thế là cái ngày ấy cũng đến. Cậu khoác ba lô lên đường, bay hơn 6.700 cây số từ Thường Tín tới một nơi tuyết trắng, lạnh hơn ở nhà nhiều lắm. F4 từ hôm nay tạm thời thành F3 — nghe buồn thật đấy.',
     'Bọn tớ không giỏi nói mấy lời sến súa, nên làm cái trang nhỏ này thay lời muốn nói. Trong này có những tấm ảnh của cả hội — những chuyến đi, những bữa ngồi với nhau đến khuya, cả những lần cãi nhau rồi lại làm lành.',
     'Sang bên đó nhớ ăn uống đầy đủ, mặc thật ấm, giữ gìn sức khoẻ. Có chuyện gì cứ nhắn về, lệch múi giờ thì cả nhóm vẫn trả lời.',
-    'Ở nhà còn ba đứa F4, cứ yên tâm. Bọn tớ giữ chỗ cho cậu, đợi ngày cậu về để F4 lại đủ bộ, ngồi quán quen nghe cậu kể chuyện xứ bạch dương.',
+    'Ở nhà còn Chung, Trường, Toàn, cứ yên tâm. Bọn tớ giữ chỗ cho cậu, đợi ngày cậu về để F4 lại đủ bộ, ngồi quán quen nghe cậu kể chuyện xứ bạch dương.',
     'Lên đường bình an nhé. Береги себя — giữ gìn bản thân!',
-    `— ${cfg.me}`,
+    `— ${cfg.me} (Đức Chung · Từ Trường · Từ Toàn)`,
   ];
   function renderLetter() {
     if (letterBody.isContentEditable) return;

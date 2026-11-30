@@ -18,7 +18,7 @@ body {
 }
 button { font: inherit; color: inherit; }
 
-#fx { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; }
+#sky, #fx { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; }
 .grain {
   position: fixed; inset: -50%; z-index: 40; pointer-events: none; opacity: .06;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
@@ -143,7 +143,7 @@ button { font: inherit; color: inherit; }
 
 /* ---------- 4. Memories ---------- */
 .shimmer {
-  margin: 0 0 8px; font: 700 clamp(2rem, 8vw, 3.4rem)/1.1 "Dancing Script", "Pacifico", cursive;
+  margin: 0 0 8px; font: 700 clamp(2rem, 8vw, 3.4rem)/1.1 "Dancing Script", "Playfair Display", cursive;
   background: linear-gradient(90deg, #fff 0%, var(--gold) 30%, #fff 50%, var(--gold) 70%, #fff 100%);
   background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent;
   animation: shine 4s linear infinite;
@@ -155,7 +155,7 @@ button { font: inherit; color: inherit; }
   box-shadow: 0 20px 50px rgba(0,0,0,.5); backface-visibility: visible; cursor: pointer;
 }
 .card3d img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 2px; background: #ddd; pointer-events: none; }
-.card3d figcaption { position: absolute; left: 6px; right: 6px; bottom: 4px; font: 700 1rem "Dancing Script", "Pacifico", cursive; color: #333; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.card3d figcaption { position: absolute; left: 6px; right: 6px; bottom: 4px; font: 700 1rem "Dancing Script", "Playfair Display", cursive; color: #333; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .card3d.ph { display: grid; place-items: center; }
 .card3d.ph .emo { width: 100%; height: 100%; display: grid; place-items: center; font-size: 3.4rem; background: linear-gradient(160deg, #fdf3d7, #f2dfb8); border-radius: 2px; }
 .mem-actions { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; justify-content: center; margin-top: 10px; }
@@ -164,7 +164,7 @@ button { font: inherit; color: inherit; }
 .zoom[hidden] { display: none; }
 .zoom figure { margin: 0; background: #fff; padding: 10px 10px 40px; border-radius: 6px; max-width: 92vw; position: relative; }
 .zoom img { display: block; max-width: calc(92vw - 20px); max-height: 66vh; object-fit: contain; }
-.zoom figcaption { position: absolute; left: 0; right: 0; bottom: 8px; font: 700 1.3rem "Dancing Script", "Pacifico", cursive; color: #333; }
+.zoom figcaption { position: absolute; left: 0; right: 0; bottom: 8px; font: 700 1.3rem "Dancing Script", "Playfair Display", cursive; color: #333; }
 
 /* ---------- 5. Boarding ---------- */
 .dboard { width: min(560px, 100%); background: #0b0f1d; border-radius: 12px; padding: 12px; border: 1px solid #222a44; box-shadow: 0 20px 60px rgba(0,0,0,.6); }
@@ -210,7 +210,7 @@ button { font: inherit; color: inherit; }
 .barcode i { display: block; background: #2b2116; }
 .bp-return { font-size: .75rem; font-weight: 800; color: #1f8a4c; }
 .stamp {
-  position: absolute; right: 8px; bottom: 42px; padding: 8px 12px; border: 4px double #d6283a; color: #d6283a; border-radius: 10px;
+  position: absolute; right: 8px; top: 30%; padding: 8px 12px; /* đóng lên phần thân vé, không che dòng bí mật chiều về */ border: 4px double #d6283a; color: #d6283a; border-radius: 10px;
   font: 900 1.4rem/1 "Be Vietnam Pro", sans-serif; letter-spacing: .08em; text-align: center; transform: rotate(-14deg) scale(3); opacity: 0;
   mix-blend-mode: multiply; background: rgba(255,255,255,.08);
 }
@@ -264,7 +264,7 @@ button { font: inherit; color: inherit; }
   filter: drop-shadow(0 0 24px rgba(160, 210, 255, .55));
 }
 .msk-text .ln { font-size: clamp(1.05rem, 4.6vw, 1.6rem); margin: 6px 0; }
-.msk-text .ru { font-family: "Dancing Script", "Pacifico", cursive; font-weight: 700; font-size: clamp(1.6rem, 7vw, 2.4rem); color: var(--gold); margin-top: 14px; }
+.msk-text .ru { font-family: "Dancing Script", "Playfair Display", cursive; font-weight: 700; font-size: clamp(1.6rem, 7vw, 2.4rem); color: var(--gold); margin-top: 14px; }
 .kremlin { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 30vh; }
 .kwin rect { animation: twinkle 2.4s ease-in-out infinite; }
 .kwin rect:nth-child(2n) { animation-delay: .8s; }
@@ -284,7 +284,7 @@ button { font: inherit; color: inherit; }
   position: absolute; z-index: 2; left: 5%; right: 5%; top: 6%; height: 88%;
   background: repeating-linear-gradient(transparent 0 29px, rgba(59,47,37,.12) 29px 30px), #fbf6ea;
   color: #3b2f25; border-radius: 8px; padding: 18px 18px; text-align: left; overflow: hidden;
-  font: 700 clamp(1.05rem, 4.4vw, 1.3rem)/30px "Dancing Script", "Pacifico", cursive;
+  font: 700 clamp(1.05rem, 4.4vw, 1.3rem)/30px "Dancing Script", "Playfair Display", cursive;
 }
 .e-paper.open { overflow-y: auto; -webkit-overflow-scrolling: touch; user-select: text; }
 .e-text { white-space: pre-wrap; display: inline; }
@@ -319,7 +319,7 @@ button { font: inherit; color: inherit; }
 .trip span { position: absolute; top: 50%; left: 0; translate: -50% -55%; font-size: 1.4rem; }
 
 /* ---------- 11. Finale ---------- */
-.final-ru { margin: 6px 0 0; font: 700 clamp(1.8rem, 8vw, 3rem) "Dancing Script", "Pacifico", cursive; color: var(--gold); text-shadow: 0 0 20px rgba(255,211,107,.5); }
+.final-ru { margin: 6px 0 0; font: 700 clamp(1.8rem, 8vw, 3rem) "Dancing Script", "Playfair Display", cursive; color: var(--gold); text-shadow: 0 0 20px rgba(255,211,107,.5); }
 .final-sign { color: var(--muted); margin: 6px 0 18px; letter-spacing: .2em; }
 .final-actions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
 
@@ -341,4 +341,108 @@ button { font: inherit; color: inherit; }
   .terminal { padding: 14px; }
   .term-lines { min-height: 110px; font-size: .72rem; line-height: 1.6; }
   .mega-btn { margin-top: 16px; padding: 14px 24px; }
+}
+
+/* ---------- 3-2-1 + loé sáng ---------- */
+.count321 {
+  position: absolute; inset: 0; z-index: 30; display: grid; place-items: center; pointer-events: none;
+  font: 900 clamp(8rem, 40vw, 16rem)/1 "Be Vietnam Pro", sans-serif; color: #fff;
+  text-shadow: 0 0 40px rgba(255,211,107,.9), 0 0 120px rgba(255,159,74,.6);
+}
+.flare {
+  position: absolute; left: 50%; top: 50%; width: 10px; height: 10px; margin: -5px; border-radius: 50%; pointer-events: none; z-index: 29; opacity: 0;
+  background: radial-gradient(circle, #fff 0%, rgba(255,240,200,.9) 10%, rgba(255,180,90,.35) 35%, transparent 70%);
+  box-shadow: 0 0 0 1px rgba(255,255,255,0);
+}
+.flare::before, .flare::after { content: ""; position: absolute; left: 50%; top: 50%; translate: -50% -50%; background: linear-gradient(90deg, transparent, rgba(255,255,255,.95), transparent); }
+.flare::before { width: 1600%; height: 4%; }
+.flare::after { width: 4%; height: 600%; background: linear-gradient(180deg, transparent, rgba(255,255,255,.7), transparent); }
+
+/* ---------- Đường hầm kỷ niệm ---------- */
+.scene[data-id="tunnel"] { padding: 0; overflow: hidden; }
+.tunnel { position: absolute; inset: 0; perspective: 520px; perspective-origin: 50% 50%; transform-style: preserve-3d; }
+.tcard {
+  position: absolute; left: 50%; top: 50%; width: 150px; margin: -95px 0 0 -75px; padding: 7px 7px 26px; background: #fff; border-radius: 4px;
+  box-shadow: 0 20px 40px rgba(0,0,0,.5); will-change: transform, opacity; backface-visibility: hidden;
+}
+.tcard img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; background: #ddd; }
+.tcard.ph span { display: grid; place-items: center; aspect-ratio: 4 / 5; background: linear-gradient(160deg, #fdf3d7, #f2dfb8); font-size: 3rem; }
+@media (min-width: 900px) { .tcard { width: 200px; margin: -125px 0 0 -100px; } }
+.tunnel-text { position: relative; z-index: 5; pointer-events: none; display: grid; gap: 6px; }
+.tl { margin: 0; font-size: clamp(1.5rem, 6.5vw, 2.8rem); font-weight: 300; opacity: 0; text-shadow: 0 2px 30px rgba(0,0,0,.9), 0 0 50px rgba(5,8,26,.9); }
+.tl.big { font-weight: 900; color: var(--gold); font-size: clamp(2rem, 9vw, 4rem); }
+.tunnel-hint { position: absolute; bottom: calc(max(18px, env(safe-area-inset-bottom)) + 70px); left: 0; right: 0; z-index: 5; }
+
+/* ---------- Mưa ảnh polaroid ---------- */
+.rain { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: -1; }
+.drop {
+  position: absolute; top: -220px; width: 92px; padding: 5px 5px 16px; background: #fff; border-radius: 3px; opacity: .85;
+  box-shadow: 0 10px 24px rgba(0,0,0,.45); animation: fall linear forwards;
+}
+.drop img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }
+@keyframes fall { to { transform: translate(var(--dx), calc(100vh + 260px)) rotate(var(--rot)); } }
+@media (min-width: 900px) { .drop { width: 120px; } }
+.scene[data-id="finale"] > :not(.rain) { position: relative; z-index: 1; }
+.tunnel-text::before { content: ""; position: absolute; inset: -60px -30px; z-index: -1; background: radial-gradient(ellipse at center, rgba(5,8,26,.82) 0%, rgba(5,8,26,.5) 45%, transparent 72%); }
+.drop { opacity: .5; }
+.drop:nth-child(3n) { opacity: .32; scale: .75; }
+.final-ru, .msk-text .ru { font-family: "Playfair Display", Georgia, serif; font-weight: 700; font-style: normal; letter-spacing: .01em; }
+.final-sign small { display: block; font-size: .72em; opacity: .75; margin-top: 4px; }
+
+/* ---------- Chuyển màn mực loang (WebGL) ---------- */
+#glwipe { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 45; pointer-events: none; display: none; }
+
+/* ---------- Vé: dòng bí mật chiều về dưới lớp bạc ---------- */
+.bp-secret { position: relative; margin: 0 0 8px; padding: 7px 10px; border-radius: 10px; background: rgba(255,211,107,.18); border: 1px dashed rgba(192,57,63,.45); }
+.bs-line { font-size: .74rem; font-weight: 700; letter-spacing: .04em; color: #8a3a2a; }
+.bs-line b { color: #c0393f; font-weight: 900; }
+.bs-grid { display: grid; grid-template-columns: auto 1fr; gap: 2px 14px; margin-top: 3px; }
+.bs-grid small { display: block; font-size: .56rem; letter-spacing: .12em; text-transform: uppercase; color: #8a6d4d; }
+.bs-grid b { font-size: .8rem; line-height: 1.25; }
+#bsRet { color: #1f8a4c; font-size: .95rem; }
+.scratch { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 10px; touch-action: none; cursor: grab; z-index: 3; -webkit-touch-callout: none; }
+.scratch:active { cursor: grabbing; }
+.scratch-skip { position: absolute; right: 18px; bottom: -6px; z-index: 4; font-size: .75rem; padding: 6px 12px; }
+.scratch-hint { margin-top: 6px; color: var(--ice); }
+@media (max-height: 700px) {
+  .bp-body { padding: 8px 0 6px; }
+  .bp-photo { width: 66px; height: 84px; }
+  .bp-route b { font-size: 1.3rem; }
+}
+
+/* ---------- Chòm sao F4: tên luôn đọc được khi trái tim ảnh hiện phía sau ---------- */
+.star4 span { text-shadow: 0 1px 3px #000, 0 0 8px #000; }
+.stars4::before {
+  content: ""; position: absolute; inset: -18% -10%; pointer-events: none; opacity: 0; transition: opacity .8s;
+  background: radial-gradient(ellipse at center, rgba(5,8,26,.55) 0%, rgba(5,8,26,.3) 45%, transparent 72%);
+}
+.heart-on .stars4::before { opacity: 1; }
+.f4-caption { text-shadow: 0 2px 10px rgba(0,0,0,.8); transition: background-color .6s, padding .6s; border-radius: 18px; }
+.heart-on .f4-caption { background-color: rgba(5,8,26,.62); padding: 10px 14px; }
+
+/* ---------- Đèn trời: giữ để thắp ---------- */
+.lantern-hold {
+  position: relative; width: 120px; margin-top: 10px; touch-action: none; cursor: pointer;
+  user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+}
+.lantern-hold svg { display: block; width: 120px; height: 120px; rotate: -90deg; }
+.lh-bg { fill: none; stroke: rgba(255,255,255,.12); stroke-width: 4; }
+.lh-fill { fill: none; stroke: #ffb347; stroke-width: 4; stroke-dasharray: 1; stroke-dashoffset: 1; stroke-linecap: round; filter: drop-shadow(0 0 4px rgba(255,170,70,.8)); }
+#lhText { font-size: .85rem; color: var(--gold); margin: 4px 0 0; white-space: nowrap; }
+.name-sub.wish { color: var(--gold); font-weight: 600; text-shadow: 0 0 18px rgba(255,170,70,.6); }
+.name-sub.wish:empty { display: none; }
+
+/* ---------- Màn cuối: ảnh thật hiện rõ nét giữa đám hạt ---------- */
+#finalPhoto {
+  position: fixed; z-index: 0; object-fit: cover; border-radius: 14px; pointer-events: none; transform-origin: 50% 50%;
+  box-shadow: 0 0 60px rgba(255,211,107,.25);
+  -webkit-mask-image: radial-gradient(ellipse at center, #000 62%, transparent 100%);
+  mask-image: radial-gradient(ellipse at center, #000 62%, transparent 100%);
+}
+.final-f4 { margin: 4px 0 0; font-size: clamp(.8rem, 3.4vw, 1rem); color: #f3e3b8; font-weight: 300; letter-spacing: .04em; line-height: 1.45; }
+.scratch-skip[hidden], .lantern-hold[hidden], #finalPhoto[hidden] { display: none; }
+
+/* ---------- Giảm chuyển động ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .drop, .mega-btn, .mega-btn::before, .shimmer { animation: none !important; }
 }

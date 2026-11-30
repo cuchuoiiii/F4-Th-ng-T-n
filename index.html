@@ -15,10 +15,11 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9C%88%EF%B8%8F%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;600;800;900&family=Dancing+Script:wght@600;700&family=JetBrains+Mono:wght@400;700&family=Pacifico&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;600;800;900&family=Dancing+Script:wght@600;700&family=JetBrains+Mono:wght@400;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="story.css">
 </head>
 <body>
+  <canvas id="sky"></canvas>
   <canvas id="fx"></canvas>
   <div class="grain"></div>
   <div class="vignette"></div>
@@ -26,7 +27,7 @@
   <!-- Thanh tiến trình kiểu story -->
   <nav class="progress" id="progress" aria-label="Tiến trình"></nav>
   <div class="topbar">
-    <button class="icon-btn" id="btnMusic" title="Nhạc nền" hidden>🔈</button>
+    <button class="icon-btn" id="btnMusic" title="Bật/tắt âm thanh">🔊</button>
     <button class="icon-btn" id="btnSettings" title="Tuỳ chỉnh">⚙️</button>
   </div>
 
@@ -42,6 +43,8 @@
       </div>
       <button class="mega-btn" id="btnStart" hidden><span>▶ BẮT ĐẦU HÀNH TRÌNH</span></button>
       <p class="hint-small">Nên mở loa 🔊 và xem trên điện thoại cầm dọc</p>
+      <div class="count321" id="count321" aria-live="polite"></div>
+      <div class="flare" id="flare"></div>
     </section>
 
     <!-- 2. XUYÊN KHÔNG GIAN -->
@@ -61,6 +64,17 @@
       <p class="name-sub" id="nameSub">✈ HAN → SVO · Lên đường sang xứ bạch dương</p>
       <p class="hint-small" id="nameHint">Chạm hoặc rê vào chữ thử xem 👆</p>
       <div class="shock" id="shock"></div>
+    </section>
+
+    <!-- 3b. ĐƯỜNG HẦM KỶ NIỆM -->
+    <section class="scene" data-id="tunnel">
+      <div class="tunnel" id="tunnel"></div>
+      <div class="tunnel-text" id="tunnelText">
+        <p class="tl">Ngần ấy năm…</p>
+        <p class="tl">ngần ấy kỷ niệm…</p>
+        <p class="tl big">F4 mang theo hết.</p>
+      </div>
+      <p class="hint-small tunnel-hint">Chạm để tăng tốc ⚡</p>
     </section>
 
     <!-- 4. VÒNG ẢNH 3D -->
@@ -100,11 +114,21 @@
                 </div>
               </div>
             </div>
-            <div class="bp-foot"><span class="barcode" id="barcode"></span><span class="bp-return">Vé khứ hồi ✔</span></div>
-            <div class="stamp" id="stamp">ĐÃ DUYỆT<small>LÊN ĐƯỜNG BÌNH AN</small></div>
+            <div class="bp-secret" id="bpSecret">
+              <div class="bs-line"><b>VÉ KHỨ HỒI</b> · HAN → SVO → <b>HAN</b></div>
+              <div class="bs-grid">
+                <div><small>Chiều về</small><b id="bsRet" data-bind="ret">--</b></div>
+                <div><small>Ghế chiều về</small><b>F4-04 · cạnh Chung, Trường, Toàn</b></div>
+              </div>
+              <canvas class="scratch" id="scratch" aria-label="Lớp bạc, cào để xem"></canvas>
+            </div>
+            <div class="bp-foot"><span class="barcode" id="barcode"></span><span class="bp-return">Hành lý: cả kỷ niệm ✔</span></div>
+            <div class="stamp" id="stamp">ĐÃ DUYỆT<small>KHỨ HỒI · HẸN NGÀY VỀ</small></div>
           </div>
         </div>
+        <button class="chip-btn scratch-skip" id="btnScratchSkip" hidden>Mở luôn ✨</button>
       </div>
+      <p class="hint-small scratch-hint" id="scratchHint" hidden>Cào lớp bạc để xem bí mật chiều về 👆</p>
     </section>
 
     <!-- 6. BAY TRÊN ĐỊA CẦU -->
@@ -180,9 +204,9 @@
         <g id="cLines" stroke="rgba(255,255,255,.5)" stroke-width="1.2" fill="none"></g>
       </svg>
       <div class="stars4" id="stars4">
-        <div class="star4" data-i="0"><i></i><span>Anh em</span></div>
-        <div class="star4" data-i="1"><i></i><span>Anh em</span></div>
-        <div class="star4" data-i="2"><i></i><span>Anh em</span></div>
+        <div class="star4" data-i="0"><i></i><span>Đức Chung</span></div>
+        <div class="star4" data-i="1"><i></i><span>Từ Trường</span></div>
+        <div class="star4" data-i="2"><i></i><span>Từ Toàn</span></div>
         <div class="star4 me" data-i="3"><i></i><span data-bind="friend">Quỳnh Trang</span></div>
       </div>
       <div class="f4-caption" id="f4Cap"></div>
@@ -200,13 +224,21 @@
       <div class="trip"><i id="tripFill"></i><span id="tripPlane">✈</span></div>
       <p class="name-sub" id="tripText"></p>
       <button class="mega-btn" id="btnPinky"><span>🤙 Ngoéo tay hẹn ước</span></button>
+      <div class="lantern-hold" id="lanternHold" hidden>
+        <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="lh-bg" cx="60" cy="60" r="54"/><circle class="lh-fill" id="lhFill" cx="60" cy="60" r="54" pathLength="1"/></svg>
+        <p id="lhText">Giữ để thắp đèn 🏮</p>
+      </div>
+      <p class="name-sub wish" id="wishText"></p>
     </section>
 
     <!-- 11. PHÁO HOA -->
     <section class="scene" data-id="finale">
+      <div class="rain" id="rain"></div>
+      <img class="final-photo" id="finalPhoto" alt="" hidden>
       <div class="name-space"></div>
       <p class="final-ru">До встречи, <span data-bind="friend">Quỳnh Trang</span>!</p>
-      <p class="final-sign">— F4 Thường Tín —</p>
+      <p class="final-f4">F4 — đủ bộ trên bầu trời,<br>chờ ngày đủ bộ dưới mặt đất</p>
+      <p class="final-sign">Đức Chung · Từ Trường · Từ Toàn<br><small>— F4 Thường Tín —</small></p>
       <div class="final-actions">
         <button class="chip-btn" id="btnReplay">↺ Xem lại từ đầu</button>
         <a class="chip-btn gold" href="trang-ky-niem.html">📖 Trang kỷ niệm đầy đủ</a>
@@ -221,6 +253,7 @@
   </div>
 
   <div class="wipe" id="wipe"></div>
+  <canvas id="glwipe" aria-hidden="true"></canvas>
 
   <div class="modal" id="settings" hidden>
     <form class="modal-card" id="settingsForm">
@@ -241,6 +274,7 @@
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/globe.gl@2.41.1/dist/globe.gl.min.js"></script>
   <script src="photos/photos.js"></script>
+  <script src="audio.js"></script>
   <script src="story.js"></script>
 </body>
 </html>

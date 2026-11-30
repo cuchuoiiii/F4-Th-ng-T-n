@@ -3,7 +3,10 @@
  * - Ảnh ĐẦU TIÊN trong danh sách sẽ được in lên tấm vé máy bay → đưa ảnh đẹp nhất của Quỳnh Trang lên đầu.
  * - Muốn thêm chú thích: thay "anh-f4/x.jpg" bằng { src: "anh-f4/x.jpg", caption: "Chuyến đi biển 2023" }
  * - Thêm ảnh mới: chép vào thư mục anh-f4/ (tên file không dấu, không khoảng trắng) rồi thêm một dòng vào đây.
+ * - Ảnh nhóm cho màn cuối (ảnh ghép từ hạt sáng): đặt chỉ số ở dòng FINALE_PHOTO bên dưới (đếm từ 0),
+ *   hoặc viết { src: "anh-f4/x.jpg", finale: true }. Không đặt gì thì dùng ảnh đầu tiên.
  */
+// window.FINALE_PHOTO = 3; // chỉ số ảnh nhóm dùng cho màn cuối
 window.PRESET_PHOTOS = [
   "anh-f4/535286958_2543132269381946_2892280193416443097_n.jpg",
   "anh-f4/605195126_1229819985773156_2650168700992526238_n.jpg",
