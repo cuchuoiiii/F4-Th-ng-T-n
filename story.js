@@ -1374,11 +1374,9 @@
   /* ================= 8. Lá thư ================= */
   const LETTER = () => (store.get('letter', null) || [
     `Gửi ${cfg.friend},`,
-    'Thế là cái ngày ấy cũng đến. Cậu khoác ba lô lên đường, bay hơn 6.700 cây số từ Thường Tín tới một nơi tuyết trắng, lạnh hơn ở nhà nhiều lắm. F4 từ hôm nay tạm thời thành F3 — nghe buồn thật đấy.',
-    'Bọn tớ không giỏi nói mấy lời sến súa, nên làm cái này thay lời muốn nói. Những chuyến đi, những bữa ngồi với nhau đến khuya, cả những lần cãi nhau rồi lại làm lành — bọn tớ nhớ hết.',
-    'Sang bên đó nhớ ăn uống đầy đủ, mặc thật ấm, giữ gìn sức khoẻ. Có chuyện gì cứ nhắn về, lệch múi giờ thì cả nhóm vẫn trả lời.',
-    'Ở nhà còn Chung, Trường, Toàn, cứ yên tâm. Bọn tớ giữ chỗ cho cậu, đợi ngày cậu về để F4 lại đủ bộ.',
-    'Lên đường bình an nhé. Береги себя!',
+    'Cấp ba học cùng nhau mà nhạt nhẽo như người dưng, chẳng ngờ lên đại học tự nhiên hợp cạ, dính nhau thành hội bốn đứa đi đâu cũng có mặt. Nghĩ lại mấy năm qua toàn những trò tào lao mà vui: từ cái kèo thịt xiên nướng vỉa hè đều như vắt chanh mỗi tuần, những buổi tự nhiên nổi hứng lượn lờ đón gió thu Hà Nội, cho tới màn "phổ cập" chửi bậy chẳng cần giữ kẽ — nghe thì bỗ bã nhưng lại là thứ gắn kết cả lũ nhất.',
+    'Mai mày xách balo sang tận nước Nga xa xôi để rèn luyện rồi. Bên đó chỉ có tuyết trắng với hàng bạch dương, thiếu hẳn mấy quán thịt xiên nghi ngút khói và ba đứa ở nhà luôn sẵn sàng tấu hài. Nhớ giữ vững tác phong "bộ đội chính quy, tinh nhuệ, đúng giờ" nhé, đừng có sang bển lại quen thói giờ cao su ở nhà kẻo ăn kỷ luật ngập mặt đấy!',
+    'Trời Nga lạnh buốt, sang đó nhớ mặc thật ấm, giữ gìn sức khỏe. Bên đó có vấn đề gì cứ gọi cho bọn tao, tuy không giúp được nhiều nhưng chắc chắn hóng được! Cứ vững vàng rèn luyện cho thật rực rỡ, ở đây lúc nào cũng có ba đứa bạn thân chờ ngày đồng chí hoàn thành nhiệm vụ trở về, để lại kéo nhau ra làm vài chục xiên thịt nướng cho bõ những ngày xa cách. Thượng lộ bình an!',
     `— ${cfg.me}\nĐức Chung · Từ Trường · Từ Toàn`,
   ]).join('\n\n');
   let typing = { skip: false };
