@@ -894,7 +894,7 @@
   $('#btnStart').addEventListener('click', async () => {
     if (starting) return; starting = true;
     audioArmed = true;
-    armAudio();
+    startStoryAudio();
     const btn = $('#btnStart'); const box = $('#count321');
     if (hasGsap && !reduce) {
       gsap.to(['.terminal', btn, '.scene[data-id="boot"] .hint-small'], { opacity: 0, scale: 0.9, duration: 0.4 });
@@ -1286,8 +1286,6 @@
   }
   S.flight = {
     enter(tk) {
-      armAudio();
-      AU.music(true);
       playMp3Track();
       FX.stars.speed = 0.15;
       if (!globe) globe = makeGlobe();
@@ -2017,20 +2015,24 @@
   let mp3Started = false;
   function mp3SceneOk() { return MP3_SCENES.has(sceneEls[cur]?.dataset.id); }
   function armAudio() { AU.unlock(); }
+  /** Bíp + nhạc synth từ đầu hành trình (chưa phát music.mp3) */
+  function startStoryAudio() {
+    armAudio();
+    AU.music(true);
+  }
   function playMp3Track() {
     if (mp3Started || !music || !AU.enabled) return;
     try { music.muted = false; music.setAttribute('playsinline', ''); if (music.readyState < 1) music.load(); } catch { /* bỏ qua */ }
     const start = () => {
       if (!hasMp3 && music.readyState < 2) return;
       music.volume = touchMobile ? 0.85 : 1;
-      music.play().then(() => { mp3Started = true; }).catch(() => {});
+      music.play().then(() => { mp3Started = true; AU.music(false); }).catch(() => {});
     };
     if (hasMp3 || music.readyState >= 2) start();
     else music.addEventListener('canplay', start, { once: true });
   }
   function playBgMusic() {
-    armAudio();
-    AU.music(true);
+    startStoryAudio();
     if (mp3SceneOk()) playMp3Track();
   }
   // mở thẳng một màn bằng ?man=N: lần chạm đầu tiên sẽ bật âm thanh
@@ -2038,7 +2040,7 @@
   addEventListener('pointerdown', (e) => {
     if (audioArmed || starting || e.target.closest('#btnMusic, #btnStart')) return;
     audioArmed = true;
-    armAudio();
+    startStoryAudio();
   });
   btnMusic.addEventListener('click', (e) => {
     e.stopPropagation(); AU.init();
